@@ -236,6 +236,16 @@ See `prisma/schema.prisma` for field-level detail.
 
 ---
 
+## Background reading
+
+Three short write-ups in [`docs/decisions/`](docs/decisions/) record dead ends so you don't repeat them:
+
+- [`0001-platform-scope.md`](docs/decisions/0001-platform-scope.md) — what breaks on Perplexity, Claude, Google AI Overview, and Gemini.
+- [`0002-scheduling-on-macos.md`](docs/decisions/0002-scheduling-on-macos.md) — the macOS TCC trap that makes `launchd` silently fail.
+- [`0003-citation-url-extraction.md`](docs/decisions/0003-citation-url-extraction.md) — why `referenced_urls` is usually empty for anonymous ChatGPT.
+
+---
+
 ## Contributing
 
 PRs welcome. A few guardrails:
