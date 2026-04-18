@@ -1,0 +1,71 @@
+name: Bug report
+description: Report a broken crawler, dashboard error, or incorrect analysis. 回報爬蟲、儀表板、分析錯誤。
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to file a bug report. Fill in as much as you can.
+        感謝回報問題。請盡量填寫以下資訊。
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened / 發生了什麼
+      description: What did you expect? What did you get instead? / 你預期什麼？實際得到什麼？
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction / 重現步驟
+      description: |
+        Exact commands, URLs, or actions. Include crawler / dashboard logs if relevant.
+        確切的指令、URL、操作步驟。如果適用，附上 crawler 或儀表板的 log。
+      placeholder: |
+        1. Edit src/config/brand.ts with ...
+        2. npm run seed
+        3. npm run crawl
+        4. See error in ...
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: AEO Radar commit / 版本
+      description: Output of `git rev-parse HEAD` / 執行 `git rev-parse HEAD` 的結果
+    validations:
+      required: true
+
+  - type: input
+    id: node
+    attributes:
+      label: Node version
+      description: Output of `node -v`
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: OS / 作業系統
+      options:
+        - macOS
+        - Linux
+        - Windows (WSL)
+        - Other
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting / 送出前確認
+      options:
+        - label: I searched existing issues / 我已經搜尋過既有 issue
+          required: true
+        - label: I read the [Disclaimer](../blob/main/README.md#%EF%B8%8F-disclaimer--read-before-using) — this is not a "my ChatGPT account got banned" issue / 我已閱讀免責聲明，這不是「我帳號被 ban」類型的問題
+          required: true

@@ -1,0 +1,33 @@
+name: Feature request
+description: Suggest an idea. 提出新功能建議。
+title: "[feat] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For larger ideas, please open a [Discussion](../../discussions) first so scope can be agreed before code is written.
+        大一點的想法請先開 Discussion 討論 scope，避免直接寫 code 後再 scrap。
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / 想解決的問題
+      description: What can't you do today? Who hurts because of it?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal / 你的想法
+      description: Rough shape of the solution. It's OK to be imprecise — we'll shape it together.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered / 考慮過的替代方案
+    validations:
+      required: false

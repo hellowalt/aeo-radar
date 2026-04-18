@@ -1,12 +1,35 @@
 # AEO Radar
 
+[English](README.md) · [繁體中文](README.zh-TW.md)
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
+[![Node.js](https://img.shields.io/badge/node-%E2%89%A520-black.svg)](https://nodejs.org)
+[![TypeScript](https://img.shields.io/badge/typescript-5-black.svg)](https://www.typescriptlang.org/)
+[![Next.js](https://img.shields.io/badge/next.js-16-black.svg)](https://nextjs.org/)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-black.svg)](CONTRIBUTING.md)
+
 > Open-source **Answer Engine Optimization** monitor. Track how often your brand shows up in AI answers, where you rank, and which competitors are beating you.
 
 **Why this exists**: search is moving from ten blue links to one AI-generated answer. If your brand isn't cited in that answer, you're invisible — no matter how good your SEO is. AEO Radar scrapes AI answer engines on your keywords every day and turns the raw responses into a dashboard you can actually act on.
 
 Default target: **ChatGPT**. The architecture lets you plug in additional engines (Gemini, Perplexity, Claude) by subclassing a single base crawler — see [Adding a platform](#adding-a-platform).
 
-<!-- Drop a screenshot of your dashboard here once you have one. Default theme is a minimal black & white layout. -->
+> 📸 _Dashboard screenshot goes here — see [contributing](#contributing) if you'd like to submit one._
+
+---
+
+## ⚠️ Disclaimer — read before using
+
+AEO Radar automates interactions with third-party AI services (ChatGPT by default). Before you run it:
+
+- **Third-party Terms of Service.** Automating ChatGPT, Gemini, Perplexity, or Claude web interfaces may violate the provider's ToS. You are responsible for reviewing and complying with the terms of any service you target.
+- **Account risk.** Scraped accounts can be suspended or banned at the provider's discretion. **Use a dedicated account, never your primary one.**
+- **Not affiliated.** This project is independent and not affiliated with, endorsed by, or sponsored by OpenAI, Google, Anthropic, Perplexity, or any AI service provider. Product names are trademarks of their respective owners.
+- **Rate limits.** Run the default daily schedule or lower. Bursting more queries can trigger anti-abuse systems and impact other users.
+- **Data you scrape.** AI responses may contain third-party content. You're responsible for how you store, redistribute, or publish any output.
+- **No warranty.** Provided "as is" under the [MIT License](LICENSE). Use at your own risk.
+
+If any of the above is a hard no for your context (enterprise, regulated industry, risk-averse legal review), **use an API-based AEO tool instead**.
 
 ---
 
@@ -254,7 +277,12 @@ PRs welcome. A few guardrails:
 - **Keep the grayscale theme**. If you need an accent color, propose it in an issue first.
 - **Every new platform** ships with a selector-stability note in the PR description — AI engine DOMs shift constantly.
 
-See [CLAUDE.md](CLAUDE.md) for the development playbook.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the full contributor guide and [CLAUDE.md](CLAUDE.md) for the development playbook. Security issues: [SECURITY.md](SECURITY.md).
+
+## Community
+
+- **Questions / ideas** — [GitHub Discussions](../../discussions) (enable on your repo settings).
+- **Bugs** — [open an issue](../../issues/new/choose).
 
 ---
 
