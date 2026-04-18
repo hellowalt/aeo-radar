@@ -1,0 +1,31 @@
+{
+  "name": "aeo-radar",
+  "version": "0.1.0",
+  "description": "Open-source Answer Engine Optimization monitor — track your brand visibility on ChatGPT.",
+  "license": "MIT",
+  "private": false,
+  "type": "module",
+  "scripts": {
+    "crawl": "tsx src/cli.ts run",
+    "analyze": "tsx src/cli.ts analyze",
+    "seed": "tsx src/cli.ts seed",
+    "generate-prompts": "tsx src/cli.ts generate-prompts",
+    "db:push": "prisma db push",
+    "dashboard": "cd web && npm run dev"
+  },
+  "dependencies": {
+    "@prisma/adapter-better-sqlite3": "^7.5.0",
+    "@prisma/client": "^7.3.0",
+    "better-sqlite3": "^12.8.0",
+    "playwright": "^1.52.0",
+    "playwright-extra": "^4.3.6",
+    "prisma": "^7.3.0",
+    "puppeteer-extra-plugin-stealth": "^2.11.2"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^20",
+    "tsx": "^4.19.0",
+    "typescript": "^5"
+  }
+}

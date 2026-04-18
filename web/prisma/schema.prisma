@@ -1,0 +1,83 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model AeoKeyword {
+  id        Int      @id @default(autoincrement())
+  keyword   String
+  category  String
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  prompts AeoPrompt[]
+
+  @@map("aeo_keywords")
+}
+
+model AeoPrompt {
+  id         Int    @id @default(autoincrement())
+  keywordId  Int    @map("keyword_id")
+  promptText String @map("prompt_text")
+  intentType String @map("intent_type")
+  isActive   Boolean @default(true) @map("is_active")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  keyword AeoKeyword  @relation(fields: [keywordId], references: [id])
+  results AeoResult[]
+
+  @@map("aeo_prompts")
+}
+
+model AeoCrawlRun {
+  id               Int      @id @default(autoincrement())
+  runAt            DateTime @default(now()) @map("run_at")
+  status           String   @default("running")
+  totalQueries     Int      @default(0) @map("total_queries")
+  completedQueries Int      @default(0) @map("completed_queries")
+  failedQueries    Int      @default(0) @map("failed_queries")
+
+  results AeoResult[]
+
+  @@map("aeo_crawl_runs")
+}
+
+model AeoResult {
+  id             Int      @id @default(autoincrement())
+  runId          Int      @map("run_id")
+  promptId       Int      @map("prompt_id")
+  llmPlatform    String   @map("llm_platform")
+  rawResponseMd  String?  @map("raw_response_md")
+  screenshotPath String?  @map("screenshot_path")
+  status         String   @default("success")
+  errorMessage   String?  @map("error_message")
+  crawledAt      DateTime @default(now()) @map("crawled_at")
+
+  run      AeoCrawlRun  @relation(fields: [runId], references: [id])
+  prompt   AeoPrompt    @relation(fields: [promptId], references: [id])
+  analysis AeoAnalysis?
+
+  @@map("aeo_results")
+}
+
+model AeoAnalysis {
+  id                   Int      @id @default(autoincrement())
+  resultId             Int      @unique @map("result_id")
+  brandMentioned       Boolean  @map("brand_mentioned")
+  brandRank            Int?     @map("brand_rank")
+  brandDescription     String?  @map("brand_description")
+  sentiment            String?
+  sentimentScore       Float?   @map("sentiment_score")
+  competitors          String   @default("[]")
+  referencedDomains    String   @default("[]") @map("referenced_domains")
+  referencedUrls       String   @default("[]") @map("referenced_urls")
+  totalRecommendations Int      @default(0) @map("total_recommendations")
+  analyzedAt           DateTime @default(now()) @map("analyzed_at")
+
+  result AeoResult @relation(fields: [resultId], references: [id])
+
+  @@map("aeo_analysis")
+}

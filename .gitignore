@@ -1,0 +1,16 @@
+node_modules/
+dist/
+data/responses/
+data/screenshots/
+data/logs/
+auth/
+.env
+*.db
+*.db-journal
+web/node_modules/
+web/.next/
+web/tsconfig.tsbuildinfo
+.superpowers/
+.DS_Store
+*.log
+/tmp/
