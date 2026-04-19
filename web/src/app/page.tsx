@@ -2,8 +2,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Col, Row, Spin, Empty, Typography } from 'antd';
-import dayjs from 'dayjs';
+import { Alert, Col, Row, Spin, Typography } from 'antd';
 
 const { Title } = Typography;
 import AppLayout from '@/components/layout/AppLayout';
@@ -207,101 +206,102 @@ export default function Home() {
           </div>
 
           <Spin spinning={dataLoading}>
-            {!hasAnyData && !dataLoading ? (
-              <Empty
-                description="No data in this window. Pick a different date range or seed more prompts."
-                style={{ marginTop: 80 }}
+            {!hasAnyData && !dataLoading && (
+              <Alert
+                type="info"
+                showIcon
+                message="No data in this window"
+                description="Pick a different date range, or run `npm run seed` and `npm run crawl` to populate your first data points. The layout below stays the same once data arrives."
+                style={{ marginBottom: 24 }}
               />
-            ) : (
-              <>
-                {/* Brand visibility overview */}
-                <Title level={4} style={{ marginBottom: 16 }}>Brand Visibility Overview</Title>
-                <Row gutter={[20, 20]}>
-                  <Col xs={12} sm={6}>
-                    <KPICard
-                      title="Mention Rate"
-                      value={overview?.data.mentionRate.current ?? 0}
-                      suffix="%"
-                      precision={1}
-                      delta={
-                        overview && compareEnabled
-                          ? { value: overview.data.mentionRate.delta, deltaPct: overview.data.mentionRate.deltaPct }
-                          : undefined
-                      }
-                    />
-                  </Col>
-                  <Col xs={12} sm={6}>
-                    <KPICard
-                      title="Avg. Rank"
-                      value={overview?.data.avgRank.current ?? 0}
-                      precision={1}
-                      delta={
-                        overview && compareEnabled
-                          ? { value: overview.data.avgRank.delta, deltaPct: overview.data.avgRank.deltaPct, isInverted: true }
-                          : undefined
-                      }
-                    />
-                  </Col>
-                  <Col xs={12} sm={6}>
-                    <KPICard
-                      title="Positive Sentiment"
-                      value={overview?.data.positiveRate.current ?? 0}
-                      suffix="%"
-                      precision={1}
-                      delta={
-                        overview && compareEnabled
-                          ? { value: overview.data.positiveRate.delta, deltaPct: overview.data.positiveRate.deltaPct }
-                          : undefined
-                      }
-                    />
-                  </Col>
-                  <Col xs={12} sm={6}>
-                    <KPICard
-                      title="Total Samples"
-                      value={overview?.sampleSize.current ?? 0}
-                    />
-                  </Col>
-                </Row>
-
-                {/* Platform analysis */}
-                <SectionDivider title="Platform Analysis" />
-                <Row gutter={[20, 20]}>
-                  <Col xs={24} lg={14}>
-                    <PlatformCompareChart data={platforms} />
-                  </Col>
-                  <Col xs={24} lg={10}>
-                    <DomainChart domains={domains} />
-                  </Col>
-                </Row>
-                <Row gutter={[20, 20]} style={{ marginTop: 20 }}>
-                  <Col xs={24} lg={14}>
-                    <KeywordTable data={keywords} />
-                  </Col>
-                  <Col xs={24} lg={10}>
-                    <CompetitorTable
-                      competitors={competitors}
-                      brandAvgRank={overview?.data.avgRank.current ?? null}
-                    />
-                  </Col>
-                </Row>
-
-                {/* Trend tracking */}
-                <SectionDivider title="Trends" />
-                <Row gutter={[20, 20]}>
-                  <Col span={24}>
-                    <TrendChart data={trends} />
-                  </Col>
-                </Row>
-
-                {/* Raw query results */}
-                <SectionDivider title="Query Results" />
-                <Row gutter={[20, 20]}>
-                  <Col span={24}>
-                    <ResultsTable data={results} />
-                  </Col>
-                </Row>
-              </>
             )}
+
+            {/* Brand visibility overview */}
+            <Title level={4} style={{ marginBottom: 16 }}>Brand Visibility Overview</Title>
+            <Row gutter={[20, 20]}>
+              <Col xs={12} sm={6}>
+                <KPICard
+                  title="Mention Rate"
+                  value={overview?.data.mentionRate.current ?? 0}
+                  suffix="%"
+                  precision={1}
+                  delta={
+                    overview && compareEnabled
+                      ? { value: overview.data.mentionRate.delta, deltaPct: overview.data.mentionRate.deltaPct }
+                      : undefined
+                  }
+                />
+              </Col>
+              <Col xs={12} sm={6}>
+                <KPICard
+                  title="Avg. Rank"
+                  value={overview?.data.avgRank.current ?? 0}
+                  precision={1}
+                  delta={
+                    overview && compareEnabled
+                      ? { value: overview.data.avgRank.delta, deltaPct: overview.data.avgRank.deltaPct, isInverted: true }
+                      : undefined
+                  }
+                />
+              </Col>
+              <Col xs={12} sm={6}>
+                <KPICard
+                  title="Positive Sentiment"
+                  value={overview?.data.positiveRate.current ?? 0}
+                  suffix="%"
+                  precision={1}
+                  delta={
+                    overview && compareEnabled
+                      ? { value: overview.data.positiveRate.delta, deltaPct: overview.data.positiveRate.deltaPct }
+                      : undefined
+                  }
+                />
+              </Col>
+              <Col xs={12} sm={6}>
+                <KPICard
+                  title="Total Samples"
+                  value={overview?.sampleSize.current ?? 0}
+                />
+              </Col>
+            </Row>
+
+            {/* Platform analysis */}
+            <SectionDivider title="Platform Analysis" />
+            <Row gutter={[20, 20]}>
+              <Col xs={24} lg={14}>
+                <PlatformCompareChart data={platforms} />
+              </Col>
+              <Col xs={24} lg={10}>
+                <DomainChart domains={domains} />
+              </Col>
+            </Row>
+            <Row gutter={[20, 20]} style={{ marginTop: 20 }}>
+              <Col xs={24} lg={14}>
+                <KeywordTable data={keywords} />
+              </Col>
+              <Col xs={24} lg={10}>
+                <CompetitorTable
+                  competitors={competitors}
+                  brandAvgRank={overview?.data.avgRank.current ?? null}
+                />
+              </Col>
+            </Row>
+
+            {/* Trend tracking */}
+            <SectionDivider title="Trends" />
+            <Row gutter={[20, 20]}>
+              <Col span={24}>
+                <TrendChart data={trends} />
+              </Col>
+            </Row>
+
+            {/* Raw query results */}
+            <SectionDivider title="Query Results" />
+            <Row gutter={[20, 20]}>
+              <Col span={24}>
+                <ResultsTable data={results} />
+              </Col>
+            </Row>
           </Spin>
         </>
       )}
