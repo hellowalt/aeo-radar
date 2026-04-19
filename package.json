@@ -55,6 +55,6 @@
     "@types/better-sqlite3": "^7.6.13",
     "@types/node": "^20",
     "tsx": "^4.19.0",
-    "typescript": "^5"
+    "typescript": "^6"
   }
 }
