@@ -210,7 +210,7 @@ export default function Home() {
               <Alert
                 type="info"
                 showIcon
-                message="No data in this window"
+                title="No data in this window"
                 description="Pick a different date range, or run `npm run seed` and `npm run crawl` to populate your first data points. The layout below stays the same once data arrives."
                 style={{ marginBottom: 24 }}
               />

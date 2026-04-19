@@ -138,8 +138,7 @@ body {
   border: 1px solid var(--color-gray-700) !important;
   color: var(--app-text);
 }
-.ant-alert .ant-alert-message,
-.ant-alert .ant-alert-description {
+.ant-alert .ant-alert-title {
   color: var(--app-text) !important;
 }
 .ant-alert .ant-alert-description {
