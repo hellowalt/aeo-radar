@@ -17,6 +17,19 @@
 
 ![Dashboard](docs/screenshot.png)
 
+<details>
+<summary>更多畫面 — 查詢明細 · 關鍵字管理</summary>
+
+### 查詢明細 — 每個 AI 回答，含品牌提及 / 排名 / 情緒
+
+![Query Results](docs/screenshot-query.png)
+
+### 關鍵字與提示詞管理
+
+![Keywords and prompts](docs/screenshot-keywords.png)
+
+</details>
+
 ---
 
 ## ⚠️ 免責聲明 — 使用前務必閱讀

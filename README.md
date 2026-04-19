@@ -17,6 +17,19 @@ Default target: **ChatGPT**. The architecture lets you plug in additional engine
 
 ![Dashboard](docs/screenshot.png)
 
+<details>
+<summary>More screenshots — Query Results · Keyword manager</summary>
+
+### Query Results — every AI answer, with brand mention / rank / sentiment
+
+![Query Results](docs/screenshot-query.png)
+
+### Keyword & Prompt management
+
+![Keywords and prompts](docs/screenshot-keywords.png)
+
+</details>
+
 ---
 
 ## ⚠️ Disclaimer — read before using
