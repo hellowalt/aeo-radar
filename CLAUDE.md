@@ -83,13 +83,13 @@ web/                        # Next.js dashboard
 
 ## Dashboard theme
 
-`web/src/lib/theme.ts` is the single source of truth. Exports:
+`web/src/lib/theme.ts` is the single source of truth. It's a **dark-mode, grayscale-only** theme: near-black backgrounds (`#000` / `#0a0a0a`), near-white text, subtle gray borders. Exports:
 
-- `COLORS` — grayscale ramp (`white`, `gray50…gray900`, `black`)
+- `COLORS` — grayscale ramp (`black`, `gray950…gray50`, `white`)
 - `SHAPE`, `SPACER`, `ELEVATION` — grouped token objects
-- `appTheme` — AntD `ConfigProvider` config
-- `CHART_COLORS`, `CHART_TOOLTIP_STYLE`, `CHART_PALETTE` — Recharts styling
-- `PLATFORM_COLORS` — per-platform color map (currently `{ chatgpt: black }`)
+- `appTheme` — AntD `ConfigProvider` config (uses `theme.darkAlgorithm`)
+- `CHART_COLORS`, `CHART_TOOLTIP_STYLE`, `CHART_PALETTE` — Recharts styling (white → dark-gray ramp)
+- `PLATFORM_COLORS` — per-platform color map (currently `{ chatgpt: white }`)
 - `DS`, `STATUS_TAG_STYLES` — semantic aliases used throughout
 
-If you need an accent color, the right move is usually to push deeper into the grayscale ramp — not to add color.
+If you need an accent color, the right move is usually to push brightness contrast further (pure white on gray-900) — not to introduce chroma.

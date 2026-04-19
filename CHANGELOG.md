@@ -31,4 +31,4 @@ Initial public release.
 - **ChatGPT-only by default.** The codebase supports additional engines via the `BaseCrawler` abstraction, but only ChatGPT ships in the default config to keep the OSS release focused. See the "Adding a platform" section of the README.
 - **No paid API calls.** The crawler drives the ChatGPT web UI; analysis runs through the Claude CLI bundled with Claude subscriptions. Zero per-query cost.
 - **SQLite over Postgres.** Zero-setup beats configurability for a single-user brand-monitoring tool. Swap the Prisma datasource if you disagree.
-- **Grayscale-only theme.** Accent colors distract from the data. The dashboard is black & white on purpose.
+- **Grayscale-only dark theme.** Accent colors distract from the data. The dashboard is a near-black surface with white text and subtle gray borders — the data carries all the visual weight.

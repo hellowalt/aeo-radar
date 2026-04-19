@@ -1,11 +1,11 @@
 /* =========================================================================
- * AEO Radar — Minimal Black & White Theme
+ * AEO Radar — Minimal Dark Theme
  *
- * A grayscale-only design system. White backgrounds, black text, gray
- * accents. No color — the data is the visual.
+ * A grayscale-only design system. Near-black backgrounds, near-white text,
+ * subtle dark-gray borders. No chromatic accent — the data is the visual.
  *
  * Exports:
- *   COLORS       — grayscale palette (ramp from #ffffff to #000000)
+ *   COLORS       — grayscale palette (ramp from #000000 to #ffffff)
  *   SHAPE        — corner radii
  *   SPACER       — spacing scale
  *   ELEVATION    — shadow tokens
@@ -25,18 +25,20 @@ import type { ThemeConfig } from 'antd';
 // =========================================================================
 
 export const COLORS = {
-  white: '#ffffff',
-  gray50: '#fafafa',
-  gray100: '#f4f4f4',
-  gray200: '#e5e5e5',
-  gray300: '#d4d4d4',
-  gray400: '#a3a3a3',
-  gray500: '#737373',
-  gray600: '#525252',
-  gray700: '#404040',
-  gray800: '#262626',
-  gray900: '#171717',
   black: '#000000',
+  gray950: '#0a0a0a',
+  gray900: '#121212',
+  gray850: '#171717',
+  gray800: '#1f1f1f',
+  gray700: '#262626',
+  gray600: '#363636',
+  gray500: '#525252',
+  gray400: '#737373',
+  gray300: '#a3a3a3',
+  gray200: '#d4d4d4',
+  gray100: '#e5e5e5',
+  gray50: '#f4f4f4',
+  white: '#ffffff',
 } as const;
 
 // =========================================================================
@@ -69,76 +71,90 @@ export const SPACER = {
 } as const;
 
 // =========================================================================
-// 4. Elevation — very soft, only for hovered/raised elements
+// 4. Elevation — soft shadows; mostly invisible on dark bg, kept for
+//    focus / dropdown surfaces
 // =========================================================================
 
 export const ELEVATION = {
-  e1: '0 1px 2px rgba(0,0,0,0.04), 0 1px 3px rgba(0,0,0,0.06)',
-  e2: '0 2px 4px rgba(0,0,0,0.04), 0 4px 8px rgba(0,0,0,0.06)',
-  e3: '0 4px 8px rgba(0,0,0,0.06), 0 8px 16px rgba(0,0,0,0.08)',
+  e1: '0 1px 2px rgba(0,0,0,0.50)',
+  e2: '0 2px 4px rgba(0,0,0,0.50), 0 4px 8px rgba(0,0,0,0.30)',
+  e3: '0 4px 8px rgba(0,0,0,0.50), 0 8px 16px rgba(0,0,0,0.30)',
 } as const;
 
 // =========================================================================
-// 5. AntD ThemeConfig — light / minimal
+// 5. AntD ThemeConfig — dark algorithm
 // =========================================================================
 
 export const appTheme: ThemeConfig = {
-  algorithm: theme.defaultAlgorithm,
+  algorithm: theme.darkAlgorithm,
   token: {
-    colorPrimary: COLORS.black,
-    colorBgBase: COLORS.white,
-    colorBgContainer: COLORS.white,
-    colorBgElevated: COLORS.white,
-    colorBgLayout: COLORS.gray50,
-    colorText: COLORS.gray900,
-    colorTextSecondary: COLORS.gray600,
-    colorTextTertiary: COLORS.gray500,
-    colorBorder: COLORS.gray200,
-    colorBorderSecondary: COLORS.gray100,
-    colorSuccess: COLORS.gray800,
-    colorError: COLORS.gray900,
-    colorWarning: COLORS.gray600,
-    colorInfo: COLORS.gray700,
+    colorPrimary: COLORS.white,
+    colorBgBase: COLORS.black,
+    colorBgContainer: COLORS.gray900,
+    colorBgElevated: COLORS.gray900,
+    colorBgLayout: COLORS.black,
+    colorText: COLORS.gray100,
+    colorTextSecondary: COLORS.gray300,
+    colorTextTertiary: COLORS.gray400,
+    colorTextQuaternary: COLORS.gray500,
+    colorBorder: COLORS.gray700,
+    colorBorderSecondary: COLORS.gray800,
+    colorSuccess: COLORS.gray100,
+    colorError: COLORS.white,
+    colorWarning: COLORS.gray300,
+    colorInfo: COLORS.gray200,
     borderRadius: SHAPE.sm,
     fontFamily:
       "'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif",
   },
   components: {
     Card: {
-      colorBgContainer: COLORS.white,
-      headerBg: COLORS.white,
+      colorBgContainer: COLORS.gray900,
+      headerBg: COLORS.gray900,
+      colorBorderSecondary: COLORS.gray700,
     },
     Table: {
-      colorBgContainer: COLORS.white,
-      headerBg: COLORS.gray50,
-      rowHoverBg: COLORS.gray50,
-      borderColor: COLORS.gray200,
+      colorBgContainer: COLORS.gray900,
+      headerBg: COLORS.gray850,
+      rowHoverBg: COLORS.gray800,
+      borderColor: COLORS.gray700,
     },
     Menu: {
-      itemBg: COLORS.white,
-      itemSelectedBg: COLORS.gray100,
-      itemSelectedColor: COLORS.black,
-      itemHoverBg: COLORS.gray50,
+      itemBg: COLORS.black,
+      itemSelectedBg: COLORS.gray800,
+      itemSelectedColor: COLORS.white,
+      itemHoverBg: COLORS.gray850,
+      itemColor: COLORS.gray200,
     },
     Layout: {
-      siderBg: COLORS.white,
-      headerBg: COLORS.white,
-      bodyBg: COLORS.gray50,
+      siderBg: COLORS.black,
+      headerBg: COLORS.black,
+      bodyBg: COLORS.black,
     },
     Button: {
-      defaultBg: COLORS.white,
-      defaultBorderColor: COLORS.gray300,
-      primaryColor: COLORS.white,
+      defaultBg: COLORS.gray900,
+      defaultBorderColor: COLORS.gray600,
+      defaultColor: COLORS.gray100,
+      primaryColor: COLORS.black,
     },
-    DatePicker: { colorBgContainer: COLORS.white },
+    DatePicker: { colorBgContainer: COLORS.gray900 },
     Segmented: {
-      itemSelectedBg: COLORS.black,
-      itemSelectedColor: COLORS.white,
+      itemSelectedBg: COLORS.white,
+      itemSelectedColor: COLORS.black,
+      itemColor: COLORS.gray300,
+      trackBg: COLORS.gray900,
     },
     Tabs: {
-      itemColor: COLORS.gray500,
-      itemSelectedColor: COLORS.black,
-      inkBarColor: COLORS.black,
+      itemColor: COLORS.gray400,
+      itemSelectedColor: COLORS.white,
+      inkBarColor: COLORS.white,
+    },
+    Tag: {
+      defaultBg: COLORS.gray800,
+      defaultColor: COLORS.gray100,
+    },
+    Empty: {
+      colorTextDisabled: COLORS.gray500,
     },
   },
 };
@@ -148,12 +164,12 @@ export const appTheme: ThemeConfig = {
 // =========================================================================
 
 export const CHART_COLORS = {
-  grid: COLORS.gray200,
+  grid: COLORS.gray800,
   gridDash: '3 3',
-  axisTick: COLORS.gray500,
-  tooltipBg: COLORS.white,
-  tooltipBorder: COLORS.gray300,
-  tooltipText: COLORS.gray900,
+  axisTick: COLORS.gray400,
+  tooltipBg: COLORS.gray900,
+  tooltipBorder: COLORS.gray700,
+  tooltipText: COLORS.gray100,
 } as const;
 
 export const CHART_TOOLTIP_STYLE = {
@@ -167,24 +183,24 @@ export const CHART_TOOLTIP_STYLE = {
   itemStyle: { color: CHART_COLORS.tooltipText },
 } as const;
 
-// Series palette — grayscale ramp from dark to light, for up to 6 series.
+// Series palette — grayscale ramp from white to dark gray, for up to 6 series.
 export const CHART_PALETTE = [
-  COLORS.black,
-  COLORS.gray700,
-  COLORS.gray500,
-  COLORS.gray400,
-  COLORS.gray300,
+  COLORS.white,
   COLORS.gray200,
+  COLORS.gray400,
+  COLORS.gray500,
+  COLORS.gray600,
+  COLORS.gray700,
 ] as const;
 
 // =========================================================================
 // 7. Platform colors — kept as a map so charts can render multiple platforms
-//    consistently. With ChatGPT as the default single platform, this simply
-//    returns a dark gray.
+//    consistently. With ChatGPT as the default single platform, this is a
+//    bright white on dark background.
 // =========================================================================
 
 export const PLATFORM_COLORS: Record<string, string> = {
-  chatgpt: COLORS.black,
+  chatgpt: COLORS.white,
 };
 
 // =========================================================================
@@ -193,9 +209,9 @@ export const PLATFORM_COLORS: Record<string, string> = {
 
 export function tagStyle(hex: string): React.CSSProperties {
   return {
-    backgroundColor: COLORS.gray50,
+    backgroundColor: COLORS.gray800,
     color: hex,
-    border: `1px solid ${COLORS.gray200}`,
+    border: `1px solid ${COLORS.gray700}`,
   };
 }
 
@@ -204,20 +220,20 @@ export function tagStyle(hex: string): React.CSSProperties {
 // =========================================================================
 
 export const DS = {
-  text: COLORS.gray900,
-  textSecondary: COLORS.gray600,
-  textTertiary: COLORS.gray500,
-  textDisabled: COLORS.gray400,
-  bgBase: COLORS.white,
-  bgContainer: COLORS.white,
-  bgContent: COLORS.gray50,
-  bgHover: COLORS.gray100,
-  border: COLORS.gray200,
-  borderSecondary: COLORS.gray100,
-  success: COLORS.gray800,
-  error: COLORS.gray900,
-  warning: COLORS.gray600,
-  accent: COLORS.black,
+  text: COLORS.gray100,
+  textSecondary: COLORS.gray300,
+  textTertiary: COLORS.gray400,
+  textDisabled: COLORS.gray500,
+  bgBase: COLORS.black,
+  bgContainer: COLORS.gray900,
+  bgContent: COLORS.gray950,
+  bgHover: COLORS.gray800,
+  border: COLORS.gray700,
+  borderSecondary: COLORS.gray800,
+  success: COLORS.gray100,
+  error: COLORS.white,
+  warning: COLORS.gray300,
+  accent: COLORS.white,
 } as const;
 
 // =========================================================================
@@ -234,61 +250,60 @@ export const STATUS_TAG_STYLES = {
 
 // =========================================================================
 // 11. Compatibility aliases — keep older component imports working.
-//     These flatten the grayscale palette into the ADS-style nested shape.
 // =========================================================================
 
 export const ADS_COLORS = {
   surface: {
-    surface: COLORS.white,
-    surfaceDim: COLORS.gray50,
-    surfaceBright: COLORS.white,
-    containerLowest: COLORS.white,
-    containerLow: COLORS.gray50,
-    container: COLORS.white,
-    containerHigh: COLORS.gray100,
-    containerHighest: COLORS.gray200,
-    onSurface: COLORS.gray900,
-    onSurfaceVariant: COLORS.gray600,
-    onSurfaceHint: COLORS.gray500,
+    surface: COLORS.black,
+    surfaceDim: COLORS.black,
+    surfaceBright: COLORS.gray900,
+    containerLowest: COLORS.black,
+    containerLow: COLORS.gray950,
+    container: COLORS.gray900,
+    containerHigh: COLORS.gray850,
+    containerHighest: COLORS.gray800,
+    onSurface: COLORS.gray100,
+    onSurfaceVariant: COLORS.gray300,
+    onSurfaceHint: COLORS.gray400,
   },
   primary: {
-    primary: COLORS.black,
-    onPrimary: COLORS.white,
-    container: COLORS.gray900,
-    onContainer: COLORS.gray100,
+    primary: COLORS.white,
+    onPrimary: COLORS.black,
+    container: COLORS.gray100,
+    onContainer: COLORS.black,
   },
   secondary: {
-    secondary: COLORS.gray700,
-    onSecondary: COLORS.white,
-    container: COLORS.gray200,
-    onContainer: COLORS.gray900,
+    secondary: COLORS.gray300,
+    onSecondary: COLORS.black,
+    container: COLORS.gray800,
+    onContainer: COLORS.gray100,
   },
   error: {
-    error: COLORS.gray900,
-    onError: COLORS.white,
-    container: COLORS.gray100,
-    onContainer: COLORS.gray900,
+    error: COLORS.white,
+    onError: COLORS.black,
+    container: COLORS.gray800,
+    onContainer: COLORS.white,
   },
   success: {
-    success: COLORS.gray800,
-    onSuccess: COLORS.white,
-    container: COLORS.gray100,
-    onContainer: COLORS.gray800,
+    success: COLORS.gray100,
+    onSuccess: COLORS.black,
+    container: COLORS.gray800,
+    onContainer: COLORS.gray100,
   },
   warning: {
-    warning: COLORS.gray600,
-    onWarning: COLORS.white,
-    container: COLORS.gray100,
-    onContainer: COLORS.gray700,
+    warning: COLORS.gray300,
+    onWarning: COLORS.black,
+    container: COLORS.gray800,
+    onContainer: COLORS.gray300,
   },
-  background: COLORS.white,
-  onBackground: COLORS.gray900,
+  background: COLORS.black,
+  onBackground: COLORS.gray100,
   outline: {
-    outline: COLORS.gray400,
-    variantMedium: COLORS.gray300,
-    variant: COLORS.gray200,
+    outline: COLORS.gray500,
+    variantMedium: COLORS.gray600,
+    variant: COLORS.gray700,
   },
-  scrim: 'rgba(0, 0, 0, 0.4)',
+  scrim: 'rgba(0, 0, 0, 0.65)',
 } as const;
 
 export const ADS_SHAPE = SHAPE;

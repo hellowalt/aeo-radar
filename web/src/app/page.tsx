@@ -118,7 +118,7 @@ function SectionDivider({ title }: { title: string }) {
         style={{
           width: 3,
           height: 20,
-          background: 'var(--color-black)',
+          background: 'var(--color-white)',
           borderRadius: 0,
         }}
       />

@@ -14,7 +14,7 @@
 
 預設目標：**ChatGPT**。架構設計成只要繼承一個 base crawler 就能加上其他引擎（Gemini、Perplexity、Claude）——看 [新增平台](#新增平台)。
 
-> 📸 _這裡可以放 dashboard 截圖——想貢獻的話看 [貢獻](#貢獻)。_
+> 📸 _這裡可以放 dashboard 截圖——極簡深色、純灰階介面。想貢獻的話看 [貢獻](#貢獻)。_
 
 ---
 
@@ -37,7 +37,7 @@ AEO Radar 會自動操作第三方 AI 服務（預設 ChatGPT）。使用前請�
 
 - **每日 headless 爬蟲** — Playwright + stealth 插件，不需 API key，沒有每次查詢成本。
 - **LLM 驅動的分析** — 每個回答都會被結構化抽取品牌提及、排名、情緒、競品、引用域名/URL。
-- **極簡黑白儀表板** — Next.js + Ant Design + Recharts。KPI 卡片、趨勢線、競品表格、帶截圖的原始查詢結果。
+- **極簡深色儀表板** — Next.js + Ant Design + Recharts，純灰階無彩色。KPI 卡片、趨勢線、競品表格、帶截圖的原始查詢結果。
 - **單一設定檔** — 品牌、關鍵字、目標市場通通在一個檔案，整條 pipeline 自動跟著走。
 - **預設 SQLite** — 零設定儲存。要換 Postgres 只要改 Prisma datasource 一行。
 

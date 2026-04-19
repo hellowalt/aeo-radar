@@ -14,7 +14,7 @@
 
 Default target: **ChatGPT**. The architecture lets you plug in additional engines (Gemini, Perplexity, Claude) by subclassing a single base crawler — see [Adding a platform](#adding-a-platform).
 
-> 📸 _Dashboard screenshot goes here — see [contributing](#contributing) if you'd like to submit one._
+> 📸 _Dashboard screenshot goes here — a minimal dark, grayscale-only interface. See [contributing](#contributing) if you'd like to submit one._
 
 ---
 
@@ -37,7 +37,7 @@ If any of the above is a hard no for your context (enterprise, regulated industr
 
 - **Daily headless crawl** — Playwright + stealth plugin, no API keys, no cost per query.
 - **LLM-powered analysis** — each answer is parsed for brand mention, ranking position, sentiment, competitors, and cited domains/URLs.
-- **Minimal black & white dashboard** — Next.js + Ant Design + Recharts. KPI cards, trend lines, competitor tables, raw query results with screenshots.
+- **Minimal dark dashboard** — Next.js + Ant Design + Recharts on a grayscale-only theme. KPI cards, trend lines, competitor tables, raw query results with screenshots.
 - **Single config file** — point it at your brand, your keywords, your market, and the whole pipeline follows.
 - **SQLite by default** — zero-setup storage. Swap to Postgres by editing one Prisma datasource.
 

@@ -1,42 +1,44 @@
 /* =========================================================================
- * AEO Radar — Global Styles (minimal black & white)
+ * AEO Radar — Global Styles (minimal dark theme)
  *
  * Grayscale-only design. All components reach into `var(--app-*)` or
- * `var(--color-*)` tokens; there are no accent colors — the data carries
- * the visual weight.
+ * `var(--color-*)` tokens; there are no chromatic accents — the data
+ * carries the visual weight.
  * ========================================================================= */
 
 :root {
-  /* Grayscale ramp */
-  --color-white: #ffffff;
-  --color-gray-50: #fafafa;
-  --color-gray-100: #f4f4f4;
-  --color-gray-200: #e5e5e5;
-  --color-gray-300: #d4d4d4;
-  --color-gray-400: #a3a3a3;
-  --color-gray-500: #737373;
-  --color-gray-600: #525252;
-  --color-gray-700: #404040;
-  --color-gray-800: #262626;
-  --color-gray-900: #171717;
+  /* Grayscale ramp (dark → light) */
   --color-black: #000000;
+  --color-gray-950: #0a0a0a;
+  --color-gray-900: #121212;
+  --color-gray-850: #171717;
+  --color-gray-800: #1f1f1f;
+  --color-gray-700: #262626;
+  --color-gray-600: #363636;
+  --color-gray-500: #525252;
+  --color-gray-400: #737373;
+  --color-gray-300: #a3a3a3;
+  --color-gray-200: #d4d4d4;
+  --color-gray-100: #e5e5e5;
+  --color-gray-50: #f4f4f4;
+  --color-white: #ffffff;
 
   /* Semantic surface tokens */
-  --app-bg-base: var(--color-white);
-  --app-bg-container: var(--color-white);
-  --app-bg-content: var(--color-gray-50);
-  --app-bg-hover: var(--color-gray-100);
-  --app-text: var(--color-gray-900);
-  --app-text-secondary: var(--color-gray-600);
-  --app-text-tertiary: var(--color-gray-500);
-  --app-border: var(--color-gray-200);
-  --app-border-secondary: var(--color-gray-100);
+  --app-bg-base: var(--color-black);
+  --app-bg-container: var(--color-gray-900);
+  --app-bg-content: var(--color-gray-950);
+  --app-bg-hover: var(--color-gray-800);
+  --app-text: var(--color-gray-100);
+  --app-text-secondary: var(--color-gray-300);
+  --app-text-tertiary: var(--color-gray-400);
+  --app-border: var(--color-gray-700);
+  --app-border-secondary: var(--color-gray-800);
 
-  /* Status — all grayscale, weight distinguishes */
-  --app-success: var(--color-gray-800);
-  --app-error: var(--color-gray-900);
-  --app-warning: var(--color-gray-600);
-  --app-accent: var(--color-black);
+  /* Status — all grayscale, brightness distinguishes */
+  --app-success: var(--color-gray-100);
+  --app-error: var(--color-white);
+  --app-warning: var(--color-gray-300);
+  --app-accent: var(--color-white);
 
   /* Shape */
   --radius-100: 2px;
@@ -53,11 +55,15 @@
   --space-800: 32px;
   --space-1200: 48px;
 
+  color-scheme: dark;
+}
+
+html, body {
+  background: var(--app-bg-base);
 }
 
 body {
   margin: 0;
-  background: var(--app-bg-base);
   color: var(--app-text);
   font-family:
     'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
@@ -67,11 +73,29 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Card — clean border, no shadow by default */
+/* Scrollbars — minimal dark */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: var(--color-gray-950);
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--color-gray-700);
+  border-radius: 10px;
+  border: 2px solid var(--color-gray-950);
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gray-600);
+}
+
+/* Card — clean subtle border, no shadow */
 .ant-card {
   border-radius: 6px !important;
   box-shadow: none !important;
   border: 1px solid var(--app-border) !important;
+  background: var(--app-bg-container) !important;
 }
 .ant-card > .ant-card-body {
   padding: 20px;
@@ -81,9 +105,10 @@ body {
   border-top-right-radius: 6px;
   border-bottom: 1px solid var(--app-border);
   min-height: 48px;
+  background: var(--app-bg-container) !important;
 }
 
-/* Recharts — match body typography */
+/* Recharts — match body typography, dark-friendly colors */
 .recharts-wrapper,
 .recharts-wrapper svg,
 .recharts-wrapper text,
@@ -104,20 +129,20 @@ body {
   color: var(--app-text-secondary) !important;
 }
 
-/* Primary button — solid black */
+/* Primary button — solid white on black */
 .ant-btn-primary:not(:disabled) {
-  background: var(--color-black);
-  border-color: var(--color-black);
-  color: var(--color-white);
+  background: var(--color-white);
+  border-color: var(--color-white);
+  color: var(--color-black);
 }
 .ant-btn-primary:not(:disabled):hover {
-  background: var(--color-gray-800) !important;
-  border-color: var(--color-gray-800) !important;
-  color: var(--color-white) !important;
+  background: var(--color-gray-100) !important;
+  border-color: var(--color-gray-100) !important;
+  color: var(--color-black) !important;
 }
 .ant-btn-primary:not(:disabled):active {
-  background: var(--color-gray-900) !important;
-  border-color: var(--color-gray-900) !important;
+  background: var(--color-gray-200) !important;
+  border-color: var(--color-gray-200) !important;
 }
 .ant-wave {
   display: none !important;
@@ -131,13 +156,15 @@ body {
 
 /* Tables — zebra striping via background */
 .table-row-alt td {
-  background: var(--color-gray-50) !important;
+  background: var(--color-gray-850) !important;
 }
 
-/* Keep row-highlight semantics available; convert to neutral tones */
+/* Competitive row highlights — subtle, dark-mode friendly */
 .competitive-row-danger td {
-  background: var(--color-gray-100) !important;
+  background: var(--color-gray-850) !important;
+  box-shadow: inset 2px 0 0 var(--color-gray-400);
 }
 .competitive-row-success td {
-  background: var(--color-white) !important;
+  background: var(--color-gray-900) !important;
+  box-shadow: inset 2px 0 0 var(--color-gray-700);
 }
