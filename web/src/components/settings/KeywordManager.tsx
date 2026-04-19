@@ -14,6 +14,7 @@ import {
   Popconfirm,
   message,
   Spin,
+  Tag,
   Tooltip,
 } from 'antd';
 import { PlusOutlined, EditOutlined, DeleteOutlined } from '@ant-design/icons';
@@ -222,8 +223,24 @@ export default function KeywordManager() {
         </Tooltip>
       ),
     },
-    { title: 'Intent', dataIndex: 'intentType', key: 'intentType', width: 120 },
-    { title: 'Keyword', dataIndex: 'keywordName', key: 'keywordName', width: 130 },
+    {
+      title: 'Intent',
+      dataIndex: 'intentType',
+      key: 'intentType',
+      width: 150,
+      render: (value: string) => (
+        <Tag bordered={false} style={{ whiteSpace: 'nowrap' }}>
+          {value}
+        </Tag>
+      ),
+    },
+    {
+      title: 'Keyword',
+      dataIndex: 'keywordName',
+      key: 'keywordName',
+      width: 180,
+      render: (value: string) => <span style={{ whiteSpace: 'nowrap' }}>{value}</span>,
+    },
     {
       title: 'Enabled',
       dataIndex: 'isActive',
