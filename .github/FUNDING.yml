@@ -1,0 +1,10 @@
+# Enable the Sponsor button on the repo page.
+# Uncomment any platform you actually have set up. Unused lines must stay
+# commented — GitHub validates this file and a populated field without an
+# actual matching account will break the button.
+
+# github: hellowalt          # GitHub Sponsors
+# ko_fi: hellowalt           # ko-fi.com/hellowalt
+# buy_me_a_coffee: hellowalt # buymeacoffee.com/hellowalt
+# patreon: hellowalt
+# custom: ["https://your-url.example.com"]

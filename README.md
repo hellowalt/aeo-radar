@@ -2,6 +2,7 @@
 
 [English](README.md) · [繁體中文](README.zh-TW.md)
 
+[![CI](https://github.com/hellowalt/aeo-radar/actions/workflows/ci.yml/badge.svg)](https://github.com/hellowalt/aeo-radar/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/node-%E2%89%A520-black.svg)](https://nodejs.org)
 [![TypeScript](https://img.shields.io/badge/typescript-5-black.svg)](https://www.typescriptlang.org/)
@@ -14,7 +15,7 @@
 
 Default target: **ChatGPT**. The architecture lets you plug in additional engines (Gemini, Perplexity, Claude) by subclassing a single base crawler — see [Adding a platform](#adding-a-platform).
 
-> 📸 _Dashboard screenshot goes here — a minimal dark, grayscale-only interface. See [contributing](#contributing) if you'd like to submit one._
+![Dashboard](docs/screenshot.png)
 
 ---
 
@@ -84,7 +85,7 @@ If any of the above is a hard no for your context (enterprise, regulated industr
 
 ```bash
 # 1. Clone & install
-git clone https://github.com/YOUR-USER/aeo-radar.git
+git clone https://github.com/hellowalt/aeo-radar.git
 cd aeo-radar
 npm install
 cd web && npm install && cd ..
@@ -266,6 +267,35 @@ See `prisma/schema.prisma` for field-level detail.
 **Can I monitor multiple brands?** Not out of the box — `brand.ts` is a single config. Fork the repo or swap it at runtime via env var if you need multi-tenant.
 
 **Why only ChatGPT by default?** Keeping the OSS release focused. ChatGPT is the dominant AI answer engine; every other engine adds bot-detection headaches. The architecture makes adding Gemini / Perplexity / Claude straightforward — see [Adding a platform](#adding-a-platform).
+
+---
+
+## Alternatives
+
+A few paid AEO / GEO tracking platforms in the same space, for context:
+
+| Tool | Approach | Notable trade-off |
+|---|---|---|
+| **AEO Radar** (this project) | Self-hosted, web-UI scraping via Playwright | You run it; no SaaS fee; ToS gray zone |
+| [Otterly AI](https://otterly.ai) | Paid SaaS, uses providers' APIs | API results diverge from real UI output ([their own blog](https://otterly.ai/blog/ui-api-chatgpt-perplexity/)) |
+| [Peec AI](https://peec.ai) | Paid SaaS, "UI scraping as a service" | Doesn't disclose how it beats Cloudflare, so it's a black box |
+| [Profound](https://www.tryprofound.com) | Paid SaaS, real-user panel data | Only works at scale; needs a panel partner |
+| [ZipTie](https://ziptie.dev) | Paid SaaS, marketing-team focus | Closed source; no raw data export |
+
+If you want a managed service and don't want to think about infra, pay them. If you want the raw data on your own machine and can stomach the [ToS caveats](#%EF%B8%8F-disclaimer--read-before-using), use this.
+
+---
+
+## Roadmap
+
+What's on the table for future releases. Vote / suggest via [GitHub Discussions](https://github.com/hellowalt/aeo-radar/discussions).
+
+- [ ] **Gemini crawler in `main`** — code path already exists in `BaseCrawler`; waiting for a stable selector set
+- [ ] **GitHub Actions scheduled crawl** — run daily in CI without a local machine
+- [ ] **Postgres adapter** — one-line Prisma swap, documented end-to-end
+- [ ] **Multi-brand monitoring** — runtime brand config, one DB, N brands
+- [ ] **Slack / Discord alerts** — notify when mention rate drops or a new competitor appears
+- [ ] **Weekly markdown report export** — feed into your team's internal Wiki / Notion / LLM context
 
 ---
 

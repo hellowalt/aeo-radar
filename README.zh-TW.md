@@ -2,6 +2,7 @@
 
 [English](README.md) · [繁體中文](README.zh-TW.md)
 
+[![CI](https://github.com/hellowalt/aeo-radar/actions/workflows/ci.yml/badge.svg)](https://github.com/hellowalt/aeo-radar/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/node-%E2%89%A520-black.svg)](https://nodejs.org)
 [![TypeScript](https://img.shields.io/badge/typescript-5-black.svg)](https://www.typescriptlang.org/)
@@ -14,7 +15,7 @@
 
 預設目標：**ChatGPT**。架構設計成只要繼承一個 base crawler 就能加上其他引擎（Gemini、Perplexity、Claude）——看 [新增平台](#新增平台)。
 
-> 📸 _這裡可以放 dashboard 截圖——極簡深色、純灰階介面。想貢獻的話看 [貢獻](#貢獻)。_
+![Dashboard](docs/screenshot.png)
 
 ---
 
@@ -83,7 +84,7 @@ AEO Radar 會自動操作第三方 AI 服務（預設 ChatGPT）。使用前請�
 
 ```bash
 # 1. Clone & 安裝
-git clone https://github.com/YOUR-USER/aeo-radar.git
+git clone https://github.com/hellowalt/aeo-radar.git
 cd aeo-radar
 npm install
 cd web && npm install && cd ..
@@ -265,6 +266,35 @@ aeo-radar/
 **能監測多個品牌嗎？** 預設不行——`brand.ts` 是單一設定。要多租戶就 fork repo 或改成用環境變數在執行時切換。
 
 **為什麼預設只有 ChatGPT？** 讓開源版聚焦。ChatGPT 是 AI 回答引擎霸主；其他引擎都有反機器人問題。架構讓你加 Gemini / Perplexity / Claude 很簡單——看 [新增平台](#新增平台)。
+
+---
+
+## 同類工具比較
+
+市面上幾個付費的 AEO / GEO 追蹤平台，供你對比參考：
+
+| 工具 | 走法 | 代價 |
+|---|---|---|
+| **AEO Radar**（本專案）| 自架、Playwright 驅動網頁 UI | 自己管；沒有 SaaS 月費；ToS 灰色地帶 |
+| [Otterly AI](https://otterly.ai) | 付費 SaaS，走 provider 的官方 API | API 結果和真實 UI 有落差（[他們自己的 blog](https://otterly.ai/blog/ui-api-chatgpt-perplexity/) 有寫） |
+| [Peec AI](https://peec.ai) | 付費 SaaS，「UI scraping 即服務」 | 不透露怎麼繞 Cloudflare，黑盒子 |
+| [Profound](https://www.tryprofound.com) | 付費 SaaS，真實使用者 panel 資料 | 只在規模化時可行；需要 panel 合作夥伴 |
+| [ZipTie](https://ziptie.dev) | 付費 SaaS，以行銷團隊為目標 | 閉源；不能匯出原始資料 |
+
+如果你想要 managed 服務、不想碰基礎設施，就付費用他們。如果你想要原始資料在自己機器上、能接受 [ToS 灰色地帶](#%EF%B8%8F-%E5%85%8D%E8%B2%AC%E8%81%B2%E6%98%8E--%E4%BD%BF%E7%94%A8%E5%89%8D%E5%8B%99%E5%BF%85%E9%96%B1%E8%AE%80)，就用這個。
+
+---
+
+## Roadmap
+
+未來想加的功能。歡迎到 [GitHub Discussions](https://github.com/hellowalt/aeo-radar/discussions) 提議或投票。
+
+- [ ] **Gemini crawler 併入 main** — `BaseCrawler` 已支援，等 selector 穩定
+- [ ] **GitHub Actions 排程爬蟲** — 雲端跑，不用本機
+- [ ] **Postgres adapter** — 一行 Prisma 替換，含完整文件
+- [ ] **多品牌監測** — 執行時切換 brand config，一個 DB 管 N 個品牌
+- [ ] **Slack / Discord 告警** — 提及率下降、新競品出現時通知
+- [ ] **週報 markdown 匯出** — 直接餵進團隊的 Wiki / Notion / LLM context
 
 ---
 

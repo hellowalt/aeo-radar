@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Questions / ideas — GitHub Discussions
-    url: https://github.com/YOUR-USER/aeo-radar/discussions
+    url: https://github.com/hellowalt/aeo-radar/discussions
     about: General questions, ideas, or "has anyone…" discussions go here. 一般問題、想法、經驗分享請開 Discussion。
   - name: Security vulnerability
-    url: https://github.com/YOUR-USER/aeo-radar/security/advisories/new
+    url: https://github.com/hellowalt/aeo-radar/security/advisories/new
     about: Report a security issue privately. Do not open a public issue. 資安問題請私下回報，不要開公開 issue。

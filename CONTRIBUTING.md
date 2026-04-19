@@ -13,7 +13,7 @@ Thanks for considering a contribution. This document covers the basics. For arch
 ## Dev setup
 
 ```bash
-git clone https://github.com/YOUR-USER/aeo-radar.git
+git clone https://github.com/hellowalt/aeo-radar.git
 cd aeo-radar
 nvm use              # uses .nvmrc (Node 20)
 npm install

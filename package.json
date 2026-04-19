@@ -14,15 +14,18 @@
     "geo",
     "playwright"
   ],
-  "homepage": "https://github.com/YOUR-USER/aeo-radar#readme",
+  "homepage": "https://github.com/hellowalt/aeo-radar#readme",
   "bugs": {
-    "url": "https://github.com/YOUR-USER/aeo-radar/issues"
+    "url": "https://github.com/hellowalt/aeo-radar/issues"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/YOUR-USER/aeo-radar.git"
+    "url": "https://github.com/hellowalt/aeo-radar.git"
   },
-  "author": "YOUR NAME <your@email.com>",
+  "author": {
+    "name": "Walt",
+    "url": "https://github.com/hellowalt"
+  },
   "license": "MIT",
   "private": false,
   "type": "module",

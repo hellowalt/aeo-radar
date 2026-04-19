@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  typecheck-and-build:
+    name: Typecheck and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            web/package-lock.json
+
+      - name: Install root dependencies
+        run: npm ci
+
+      - name: Generate Prisma client
+        run: npx prisma generate
+
+      - name: Typecheck CLI / pipeline
+        run: npx tsc --noEmit
+
+      - name: Install dashboard dependencies
+        working-directory: web
+        run: npm ci
+
+      - name: Typecheck dashboard
+        working-directory: web
+        run: npx tsc --noEmit
+
+      - name: Build dashboard
+        working-directory: web
+        run: npm run build
+        env:
+          # next build needs a DATABASE_URL string at build time even though
+          # runtime reads from prisma.config.ts / SQLite file. A dummy value
+          # keeps the @prisma/client codegen happy.
+          DATABASE_URL: file:./data/aeo.db

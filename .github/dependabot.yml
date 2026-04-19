@@ -1,0 +1,45 @@
+version: 2
+updates:
+  # Root TypeScript / Playwright / Prisma deps
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: "Asia/Taipei"
+    open-pull-requests-limit: 5
+    labels:
+      - dependencies
+    groups:
+      prisma:
+        patterns: ["prisma", "@prisma/*"]
+      playwright:
+        patterns: ["playwright*", "puppeteer*"]
+
+  # Next.js dashboard deps
+  - package-ecosystem: npm
+    directory: "/web"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: "Asia/Taipei"
+    open-pull-requests-limit: 5
+    labels:
+      - dependencies
+      - dashboard
+    groups:
+      next:
+        patterns: ["next", "react", "react-dom"]
+      ant-design:
+        patterns: ["antd", "@ant-design/*"]
+
+  # GitHub Actions
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    labels:
+      - dependencies
+      - github-actions
