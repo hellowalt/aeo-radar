@@ -129,6 +129,32 @@ body {
   color: var(--app-text-secondary) !important;
 }
 
+/* Alert — AntD's default tinted backgrounds (colorInfoBg etc.) don't
+   recompute under our custom palette, so the info/success/warning/error
+   variants render near-white on the dark page. Pin each variant to our
+   gray surfaces with a thin colored-icon accent via brightness only. */
+.ant-alert {
+  background: var(--color-gray-900) !important;
+  border: 1px solid var(--color-gray-700) !important;
+  color: var(--app-text);
+}
+.ant-alert .ant-alert-message,
+.ant-alert .ant-alert-description {
+  color: var(--app-text) !important;
+}
+.ant-alert .ant-alert-description {
+  color: var(--app-text-secondary) !important;
+}
+.ant-alert .ant-alert-icon {
+  color: var(--app-text-secondary) !important;
+}
+.ant-alert .ant-alert-close-icon {
+  color: var(--app-text-tertiary);
+}
+.ant-alert .ant-alert-close-icon:hover {
+  color: var(--app-text) !important;
+}
+
 /* Sider menu — force readable selected state regardless of AntD defaults.
    Without this, the dark-algorithm's colorPrimary (white) leaks into the
    selected background and the white label disappears. */
