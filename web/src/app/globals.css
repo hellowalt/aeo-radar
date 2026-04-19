@@ -129,6 +129,22 @@ body {
   color: var(--app-text-secondary) !important;
 }
 
+/* Sider menu — force readable selected state regardless of AntD defaults.
+   Without this, the dark-algorithm's colorPrimary (white) leaks into the
+   selected background and the white label disappears. */
+.ant-menu-dark .ant-menu-item-selected,
+.ant-menu-dark .ant-menu-item-selected:hover {
+  background-color: var(--color-gray-800) !important;
+  color: var(--color-white) !important;
+}
+.ant-menu-dark .ant-menu-item-selected .anticon {
+  color: var(--color-white) !important;
+}
+.ant-menu-dark .ant-menu-item:not(.ant-menu-item-selected):hover {
+  background-color: var(--color-gray-850) !important;
+  color: var(--color-white) !important;
+}
+
 /* Primary button — solid white on black */
 .ant-btn-primary:not(:disabled) {
   background: var(--color-white);

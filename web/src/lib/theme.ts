@@ -120,11 +120,23 @@ export const appTheme: ThemeConfig = {
       borderColor: COLORS.gray700,
     },
     Menu: {
+      // Light-theme tokens (used if <Menu> omits theme="dark")
       itemBg: COLORS.black,
       itemSelectedBg: COLORS.gray800,
       itemSelectedColor: COLORS.white,
       itemHoverBg: COLORS.gray850,
       itemColor: COLORS.gray200,
+      // Dark-theme tokens (used when <Menu theme="dark">). AntD falls back to
+      // colorPrimary for the selected background if these are missing, which
+      // paints the item pure white on our palette and hides the white label.
+      darkItemBg: COLORS.black,
+      darkSubMenuItemBg: COLORS.black,
+      darkItemSelectedBg: COLORS.gray800,
+      darkItemSelectedColor: COLORS.white,
+      darkItemHoverBg: COLORS.gray850,
+      darkItemHoverColor: COLORS.white,
+      darkItemColor: COLORS.gray200,
+      darkGroupTitleColor: COLORS.gray400,
     },
     Layout: {
       siderBg: COLORS.black,
