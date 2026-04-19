@@ -35,7 +35,9 @@
     "seed": "tsx src/cli.ts seed",
     "generate-prompts": "tsx src/cli.ts generate-prompts",
     "db:push": "prisma db push",
-    "dashboard": "cd web && npm run dev"
+    "dashboard": "cd web && npm run dev",
+    "demo:seed": "tsx scripts/seed-demo.ts",
+    "demo:reset": "tsx scripts/seed-demo.ts --reset"
   },
   "dependencies": {
     "@prisma/adapter-better-sqlite3": "^7.5.0",

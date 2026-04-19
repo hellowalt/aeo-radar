@@ -108,6 +108,16 @@ npm run dashboard
 # open http://localhost:3003
 ```
 
+### Want to see the dashboard with data before you commit to a crawl?
+
+```bash
+npm run db:push
+npm run demo:reset     # wipes + seeds 14 days of synthetic demo data
+npm run dashboard
+```
+
+The demo seeder (`scripts/seed-demo.ts`) fabricates a fictional "DinoEgg" dinosaur-egg toy brand with realistic trends — great for screenshots, videos, or showing the tool to a teammate. It doesn't touch `brand.ts` or call any AI service.
+
 ---
 
 ## Configuring your brand

@@ -107,6 +107,16 @@ npm run dashboard
 # 開啟 http://localhost:3003
 ```
 
+### 想先看 dashboard 長什麼樣再決定要不要跑爬蟲？
+
+```bash
+npm run db:push
+npm run demo:reset     # 清空並塞入 14 天的模擬假資料
+npm run dashboard
+```
+
+Demo seeder（`scripts/seed-demo.ts`）生成一個虛構的「DinoEgg 恐龍蛋孵化玩具」品牌，帶合理的趨勢變化——截圖、錄影、示範給隊友看都很方便。它不會動 `brand.ts`，也不會呼叫任何 AI 服務。
+
 ---
 
 ## 設定你的品牌
