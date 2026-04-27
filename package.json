@@ -43,12 +43,12 @@
     "demo:reset": "tsx scripts/seed-demo.ts --reset"
   },
   "dependencies": {
-    "@prisma/adapter-better-sqlite3": "^7.5.0",
-    "@prisma/client": "^7.3.0",
+    "@prisma/adapter-better-sqlite3": "^7.8.0",
+    "@prisma/client": "^7.8.0",
     "better-sqlite3": "^12.8.0",
     "playwright": "^1.52.0",
     "playwright-extra": "^4.3.6",
-    "prisma": "^7.3.0",
+    "prisma": "^7.8.0",
     "puppeteer-extra-plugin-stealth": "^2.11.2"
   },
   "devDependencies": {
