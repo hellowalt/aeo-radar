@@ -3,6 +3,7 @@ import { chromium } from 'playwright-extra';
 import StealthPlugin from 'puppeteer-extra-plugin-stealth';
 import * as path from 'path';
 import type { CrawlResult } from '../types.js';
+import { ProfileLock } from './profile-lock.js';
 
 // Apply stealth plugin once
 chromium.use(StealthPlugin());
@@ -18,6 +19,7 @@ export interface CrawlerConfig {
 export abstract class BaseCrawler {
   protected context: BrowserContext | null = null;
   protected config: CrawlerConfig;
+  private profileLock: ProfileLock | null = null;
 
   constructor(config: CrawlerConfig = {}) {
     this.config = {
@@ -45,16 +47,42 @@ export abstract class BaseCrawler {
 
   async init(): Promise<void> {
     const profileDir = path.join(PROFILES_DIR, this.platformName);
-    this.context = await chromium.launchPersistentContext(profileDir, {
-      headless: this.config.headless,
-      channel: this.launchChannel,
-      args: ['--disable-blink-features=AutomationControlled'],
-      viewport: { width: 1280, height: 800 },
-    });
+
+    // Serialize access to the same persistent profile across Node processes
+    // (e.g. AEO weekly crawl + GEO probe starting in the same second).
+    const lock = new ProfileLock(profileDir);
+    await lock.acquire();
+    this.profileLock = lock;
+
+    try {
+      this.context = await chromium.launchPersistentContext(profileDir, {
+        headless: this.config.headless,
+        channel: this.launchChannel,
+        args: ['--disable-blink-features=AutomationControlled'],
+        viewport: { width: 1280, height: 800 },
+      });
+    } catch (err) {
+      // Launch failed — release lock so another process can use the profile.
+      await this.releaseProfileLock();
+      throw err;
+    }
   }
 
   async close(): Promise<void> {
-    await this.context?.close();
+    try {
+      await this.context?.close();
+    } finally {
+      this.context = null;
+      await this.releaseProfileLock();
+    }
+  }
+
+  private async releaseProfileLock(): Promise<void> {
+    const lock = this.profileLock;
+    this.profileLock = null;
+    if (lock) {
+      await lock.release();
+    }
   }
 
   /**

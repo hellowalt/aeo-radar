@@ -63,53 +63,56 @@ export async function runCrawl(options: {
   for (const platform of platforms) {
     console.log(`\n--- ${platform.toUpperCase()} ---`);
     const crawler = createCrawler(platform, headless);
-    await crawler.init();
+    try {
+      await crawler.init();
 
-    for (const prompt of prompts) {
-      const result = await prisma.aeoResult.create({
-        data: {
-          runId: run.id,
-          promptId: prompt.id,
-          llmPlatform: platform,
-          status: 'running',
-        },
-      });
+      for (const prompt of prompts) {
+        const result = await prisma.aeoResult.create({
+          data: {
+            runId: run.id,
+            promptId: prompt.id,
+            llmPlatform: platform,
+            status: 'running',
+          },
+        });
 
-      process.stdout.write(`  [${platform}] "${prompt.promptText.substring(0, 50)}..." → `);
+        process.stdout.write(`  [${platform}] "${prompt.promptText.substring(0, 50)}..." → `);
 
-      const crawlResult = await crawler.crawl(prompt.promptText, run.id, result.id);
+        const crawlResult = await crawler.crawl(prompt.promptText, run.id, result.id);
 
-      await prisma.aeoResult.update({
-        where: { id: result.id },
-        data: {
-          rawResponseMd: crawlResult.rawResponseMd,
-          screenshotPath: crawlResult.screenshotPath,
-          status: crawlResult.status,
-          errorMessage: crawlResult.errorMessage,
-        },
-      });
+        await prisma.aeoResult.update({
+          where: { id: result.id },
+          data: {
+            rawResponseMd: crawlResult.rawResponseMd,
+            screenshotPath: crawlResult.screenshotPath,
+            status: crawlResult.status,
+            errorMessage: crawlResult.errorMessage,
+          },
+        });
 
-      if (crawlResult.status === 'success') {
-        completed++;
-        if (crawlResult.rawResponseMd) {
-          const { mkdir, writeFile } = await import('fs/promises');
-          const mdDir = `data/responses/${run.id}`;
-          await mkdir(mdDir, { recursive: true });
-          await writeFile(`${mdDir}/${result.id}_${platform}.md`, crawlResult.rawResponseMd);
+        if (crawlResult.status === 'success') {
+          completed++;
+          if (crawlResult.rawResponseMd) {
+            const { mkdir, writeFile } = await import('fs/promises');
+            const mdDir = `data/responses/${run.id}`;
+            await mkdir(mdDir, { recursive: true });
+            await writeFile(`${mdDir}/${result.id}_${platform}.md`, crawlResult.rawResponseMd);
+          }
+          console.log('OK');
+        } else {
+          failed++;
+          console.log(`FAILED: ${crawlResult.errorMessage?.substring(0, 80)}`);
         }
-        console.log('OK');
-      } else {
-        failed++;
-        console.log(`FAILED: ${crawlResult.errorMessage?.substring(0, 80)}`);
+
+        await prisma.aeoCrawlRun.update({
+          where: { id: run.id },
+          data: { completedQueries: completed, failedQueries: failed },
+        });
       }
-
-      await prisma.aeoCrawlRun.update({
-        where: { id: run.id },
-        data: { completedQueries: completed, failedQueries: failed },
-      });
+    } finally {
+      // Always close context + release profile lock (even on crawl/init errors).
+      await crawler.close();
     }
-
-    await crawler.close();
   }
 
   await prisma.aeoCrawlRun.update({
